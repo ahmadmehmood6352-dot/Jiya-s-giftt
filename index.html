@@ -6,130 +6,400 @@
 <title>Happiest Birthday Jiya ❤️</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
- min-height:100vh;
- font-family:'Trebuchet MS',sans-serif;
- background:linear-gradient(135deg,#ffe1ec,#eadcff,#dff4ff);
- color:#75466f;
- overflow-x:hidden;
- text-align:center;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-.container{
- width:92%;max-width:700px;
- margin:35px auto;padding:35px 25px;
- background:rgba(255,255,255,.78);
- border:1px solid white;border-radius:28px;
- box-shadow:0 15px 50px #bd91c455;
+
+body {
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(-45deg, #ffd6e7, #e9d8ff, #d9edff, #ffe3f1);
+  background-size: 400% 400%;
+  animation: gradient 12s ease infinite;
+  color: #75466f;
+  overflow-x: hidden;
+  text-align: center;
 }
-.small{letter-spacing:4px;font-size:11px;color:#bb70a0}
-h1{
- font-family:Georgia,serif;
- font-size:clamp(42px,10vw,65px);
- color:#c45e91;margin:18px 0;
+
+@keyframes gradient {
+  0% {background-position:0% 50%}
+  50% {background-position:100% 50%}
+  100% {background-position:0% 50%}
 }
-.cake{font-size:65px;animation:bounce 2s infinite}
-@keyframes bounce{50%{transform:translateY(-10px)}}
-.sub{margin:15px 0 25px;color:#947397}
-button{
- border:0;border-radius:30px;padding:14px 23px;
- background:linear-gradient(100deg,#f58ab2,#b58be9);
- color:white;font-weight:bold;font-size:14px;
- cursor:pointer;margin:8px;
- box-shadow:0 7px 20px #dba5d577;
+
+.container {
+  width: 92%;
+  max-width: 720px;
+  margin: 35px auto;
+  padding: 35px 25px;
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 30px;
+  box-shadow: 0 15px 60px rgba(160,100,170,.2);
+  backdrop-filter: blur(15px);
+  animation: appear 1.5s ease;
+  position: relative;
+  z-index: 2;
 }
-.music{background:#fff0f7;color:#b35d91}
-.message{
- text-align:left;line-height:1.9;
- font-size:15px;margin-top:28px;
- color:#684e6d;
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(35px)}
+  to {opacity:1;transform:translateY(0)}
 }
-.message p{margin-bottom:18px}
-.hidden{display:none}
-.footer{
- text-align:center;font-family:Georgia,serif;
- font-size:21px;color:#b35d91;margin-top:25px;
+
+.small {
+  letter-spacing: 4px;
+  font-size: 11px;
+  color: #bb70a0;
+  font-weight: bold;
 }
-.heart{
- position:fixed;bottom:-30px;
- animation:float 7s linear forwards;
- pointer-events:none;
+
+.cake {
+  font-size: 75px;
+  margin: 22px 0;
+  display: inline-block;
+  animation: cake 2s ease-in-out infinite;
 }
-@keyframes float{
- to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+
+@keyframes cake {
+  0%,100% {transform:translateY(0) rotate(-4deg)}
+  50% {transform:translateY(-14px) rotate(4deg)}
 }
-.note{font-size:11px;color:#a88ca8;margin-top:12px}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(43px, 10vw, 70px);
+  line-height: 1.1;
+  background: linear-gradient(90deg,#e66d9c,#a779d7,#e66d9c);
+  background-size: 200%;
+  color: transparent;
+  background-clip: text;
+  animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+  to {background-position:200% center}
+}
+
+.subtitle {
+  margin: 18px 0 25px;
+  color: #96749b;
+  font-size: 15px;
+}
+
+button {
+  border: none;
+  border-radius: 35px;
+  padding: 14px 24px;
+  background: linear-gradient(110deg,#f58ab2,#b58be9);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px;
+  box-shadow: 0 7px 22px rgba(211,130,195,.3);
+  transition: .3s;
+}
+
+button:active {
+  transform: scale(.94);
+}
+
+button:hover {
+  transform: translateY(-3px);
+}
+
+.music {
+  background: rgba(255,239,248,.95);
+  color: #b35d91;
+  border: 1px solid #f6cfe1;
+}
+
+.music-status {
+  font-size: 12px;
+  color: #a47ba5;
+  margin: 8px 0 24px;
+}
+
+.divider {
+  width: 70%;
+  height: 1px;
+  margin: 25px auto;
+  background: linear-gradient(90deg,transparent,#e7a6cb,transparent);
+}
+
+.message {
+  text-align: left;
+  line-height: 1.95;
+  font-size: 15px;
+  color: #654d6a;
+  margin-top: 30px;
+  animation: appear 1.2s ease;
+}
+
+.message p {
+  margin-bottom: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  color: #b35d91;
+  margin-top: 30px;
+  line-height: 1.6;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% {transform:scale(1.04)}
+}
+
+.signature {
+  margin-top: 25px;
+  color: #b18ab0;
+  font-size: 13px;
+  text-align: center;
+}
+
+.heart, .flower, .sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 5;
+  user-select: none;
+}
+
+.heart {
+  bottom: -40px;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-115vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.flower {
+  top: -40px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(500deg);
+    opacity: .2;
+  }
+}
+
+.sparkle {
+  animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {opacity:.2;transform:scale(.6)}
+  to {opacity:1;transform:scale(1.3)}
+}
+
+.bottom-text {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #a98cac;
+}
+
+@media(max-width:480px) {
+  .container {padding:30px 20px}
+  .message {font-size:14px}
+}
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
-<div class="small">A LITTLE SURPRISE FOR YOU</div>
-<div class="cake">🎂</div>
+  <div class="small">A LITTLE SURPRISE FOR YOU ✨</div>
 
-<h1>Happiest<br>Birthdayyy!</h1>
+  <div class="cake">🎂</div>
 
-<p class="sub">A little message, made with lots of love. 💗</p>
+  <h1>Happiest<br>Birthdayyy!</h1>
 
-<button class="music" onclick="playSong()">♫ Play Khat</button>
-<p class="note">Tap to listen to your birthday song 🎶</p>
+  <p class="subtitle">
+    Someone special deserves a special day 💗
+  </p>
 
-<br><br>
+  <div class="divider"></div>
 
-<button onclick="openLetter()" id="openBtn">
-Open Your Surprise 💌
-</button>
+  <button class="music" id="musicBtn" onclick="toggleSong()">
+    ♫ Play Khat
+  </button>
 
-<div class="message hidden" id="letter">
+  <div class="music-status" id="musicStatus">
+    A little song just for you 🎶
+  </div>
 
-<p>Happiest Birthdayyy!! ❤️😭 I hope tera ye new year of life bohat amazing ho, full of happiness, peace, love and endless blessings. Allah tujhe hamesha khush rakhy, teri har wish puri ho aur life main tujhe wo sab kuch mily jo tu deserve krti hai. Ameen. ❤️</p>
+  <button id="openBtn" onclick="openLetter()">
+    Open Your Surprise 💌
+  </button>
 
-<p>Honestly I just want to say k tu hamesha esi hi rehna, apni crazy si personality, cute si harkaton aur beautiful smile k sath. Life main bohat ups and downs aty hain but I hope tujhe kabhi kisi cheez ki wajah se apni smile lose na krni pary. I hope tu apni life main bohat successful ho, apne sare dreams achieve kry aur hamesha proud feel kry khud pr.</p>
+  <div id="letter" class="message hidden">
 
-<p>May Allah always protect u from every bad thing, every negative energy and every sadness. Teri life main hamesha ache log rahen, genuine happiness ho aur har wo cheez ho jo tere dil ko sukoon dy.</p>
+    <div class="divider"></div>
 
-<p>And please apna khayal rakha kr, zyada overthinking mat kiya kr 😭 I hope this birthday brings u countless beautiful memories and reasons to smile. You genuinely deserve the best of everything.</p>
+    <p>
+      Happiest Birthdayyy!! ❤️😭 I hope tera ye new year of life bohat amazing ho, full of happiness, peace, love and endless blessings. Allah tujhe hamesha khush rakhy, teri har wish puri ho aur life main tujhe wo sab kuch mily jo tu deserve krti hai. Ameen. ❤️
+    </p>
 
-<p>Enjoy your day to the fullest, eat lots of cake, make memories and stay happy always. Sending u lots of love, duas and the biggest huggg!! ❤️🫂</p>
+    <p>
+      Honestly I just want to say k tu hamesha esi hi rehna, apni crazy si personality, cute si harkaton aur beautiful smile k sath. Life main bohat ups and downs aty hain but I hope tujhe kabhi kisi cheez ki wajah se apni smile lose na krni pary. I hope tu apni life main bohat successful ho, apne sare dreams achieve kry aur hamesha proud feel kry khud pr.
+    </p>
 
-<p>Once again Happiest Birthdayyy!! May Allah bless u always. Ameen ❤️</p>
+    <p>
+      May Allah always protect u from every bad thing, every negative energy and every sadness. Teri life main hamesha ache log rahen, genuine happiness ho aur har wo cheez ho jo tere dil ko sukoon dy.
+    </p>
 
-<div class="footer">
-Aur haan, aaja bethak mein jldi se 😭😂❤️
+    <p>
+      And please apna khayal rakha kr, zyada overthinking mat kiya kr 😭 I hope this birthday brings u countless beautiful memories and reasons to smile. You genuinely deserve the best of everything.
+    </p>
+
+    <p>
+      Enjoy your day to the fullest, eat lots of cake, make memories and stay happy always. Sending u lots of love, duas and the biggest huggg!! ❤️🫂
+    </p>
+
+    <p>
+      Once again Happiest Birthdayyy!! May Allah bless u always. Ameen ❤️
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="footer">
+      Aur haan, aaja bethak mein jldi se 😭😂❤️
+    </div>
+
+    <div class="signature">
+      Made with lots of love ❤️
+    </div>
+
+  </div>
+
+  <div class="bottom-text">
+    A day full of smiles, love and beautiful memories 🌷
+  </div>
+
 </div>
 
-</div>
-</div>
+<!-- YOUR BIRTHDAY SONG -->
+<audio id="birthdaySong" src="khat.mp3.m4a"
+       preload="none"></audio>
 
 <script>
-function playSong(){
- window.open(
- 'https://www.youtube.com/results?search_query=Khat+Navjot+Ahuja',
- '_blank'
- );
+
+const song = document.getElementById("birthdaySong");
+const musicBtn = document.getElementById("musicBtn");
+const musicStatus = document.getElementById("musicStatus");
+
+let opened = false;
+
+async function toggleSong() {
+  if (song.paused) {
+    try {
+      await song.play();
+      musicBtn.innerText = "Ⅱ Pause Khat";
+      musicStatus.innerText = "Now playing Khat ❤️🎶";
+    } catch (error) {
+      musicStatus.innerText =
+        "Song couldn't play. Please check the audio file.";
+    }
+  } else {
+    song.pause();
+    musicBtn.innerText = "♫ Play Khat";
+    musicStatus.innerText = "Music paused 💗";
+  }
 }
 
-function openLetter(){
- document.getElementById('letter').classList.remove('hidden');
- document.getElementById('openBtn').innerText='Lots of love ❤️';
- for(let i=0;i<30;i++){
-  setTimeout(makeHeart,i*100);
- }
+async function openLetter() {
+
+  document.getElementById("letter").classList.remove("hidden");
+
+  document.getElementById("openBtn").innerText =
+    "A little love for you ❤️";
+
+  if (!opened) {
+    opened = true;
+    burstHearts();
+    burstFlowers();
+  }
+
+  if (song.paused) {
+    try {
+      await song.play();
+      musicBtn.innerText = "Ⅱ Pause Khat";
+      musicStatus.innerText = "Now playing Khat ❤️🎶";
+    } catch (error) {
+      musicStatus.innerText =
+        "Tap Play Khat to start the song 🎶";
+    }
+  }
 }
 
-function makeHeart(){
- let h=document.createElement('div');
- h.className='heart';
- h.innerHTML=['💗','💕','🌸','✨'][Math.floor(Math.random()*4)];
- h.style.left=Math.random()*100+'vw';
- h.style.fontSize=(15+Math.random()*20)+'px';
- h.style.animationDuration=(5+Math.random()*5)+'s';
- document.body.appendChild(h);
- setTimeout(()=>h.remove(),10000);
+function makeHeart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = ["💗","💕","💖","❤️","🩷"][
+    Math.floor(Math.random()*5)
+  ];
+
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = (15+Math.random()*22)+"px";
+  h.style.animationDuration = (5+Math.random()*5)+"s";
+
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),11000);
 }
 
-setInterval(makeHeart,1300);
+function makeFlower() {
+  const f = document.createElement("div");
+  f.className = "flower";
+  f.innerText = ["🌸","🌷","🌺","✨","🌼"][
+    Math.floor(Math.random()*5)
+  ];
+
+  f.style.left = Math.random()*100+"vw";
+  f.style.fontSize = (15+Math.random()*18)+"px";
+  f.style.animationDuration = (6+Math.random()*6)+"s";
+
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),13000);
+}
+
+function burstHearts() {
+  for(let i=0;i<45;i++) {
+    setTimeout(makeHeart,i*65);
+  }
+}
+
+function burstFlowers() {
+  for(let i=0;i<30;i++) {
+    setTimeout(makeFlower,i*100);
+  }
+}
+
+// Continuous gentle animations
+setInterval(makeHeart,1100);
+setInterval(makeFlower,2200);
+
+song.addEventListener("ended",()=>{
+  musicBtn.innerText = "♫ Play Khat";
+  musicStatus.innerText = "Hope you enjoyed the song 💗";
+});
+
 </script>
 
 </body>
